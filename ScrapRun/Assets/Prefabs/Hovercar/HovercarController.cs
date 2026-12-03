@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using TMPro;
 using Unity.Mathematics;
 using Unity.VisualScripting;
-using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Interactions;
@@ -34,7 +33,7 @@ public class HovercarController : MonoBehaviour
     public float steerSpeed;
     float steerInput;
     bool isGryoSteering;
-    bool2 canDash;
+    Vector3 trailingCameraPos;
     public PlayerInput Input;
     public float steerSensitivity;
     public float steerDamping;
@@ -61,7 +60,6 @@ public class HovercarController : MonoBehaviour
         steerSpeed*=rb.mass;
         steerDamping *= rb.mass;
         isGryoSteering = false;
-        canDash = new bool2(false, false);
         hoverCameraOffset = hoverCamera.transform.position - transform.position;
         lastPressTime = 0.200000000001f;
         goingRight = false;
@@ -73,15 +71,16 @@ public class HovercarController : MonoBehaviour
     {
         rb.centerOfMass = HovercarCenterOfMass.transform.localPosition;
         rb.linearVelocity = new Vector3(0, 0, speed);
-        //OnEnableGyro();
-        //currentRotation = UnityEngine.InputSystem.GravitySensor.current.gravity.y.ReadValue();
+        OnEnableGyro();
+        currentRotation = UnityEngine.InputSystem.GravitySensor.current.gravity.y.ReadValue();
     }
 
     // FixedUpdate is called at fixed intervals during unity's physics update loop
     void FixedUpdate()
     {
         rb.AddForce(steerInput, 0, (rb.mass * (speed + 2.041f)));
-        if (Input.actions.FindAction("Steering(Keyboard)").ReadValue<float>() == 0 && Input.actions.FindAction("Steering (Mobile-Gyro)").ReadValue<float>() == 0)
+        print(speed);
+        if (Input.actions.FindAction("Steering(Keyboard)").ReadValue<float>() == 0 && Input.actions.FindAction("Steering (Mobile-Gyro)").ReadValue<Vector3>().y == 0)
         {
             //print(true);
             rb.AddForce(-rb.linearVelocity.x*steerDamping, 0, (rb.mass * (speed + 2.041f)));
@@ -103,7 +102,10 @@ public class HovercarController : MonoBehaviour
     // Update is called once per frame
     private void Update()
     {
+        if (GameManager.gameManager.hitCheckPoint == false) {
         hoverCamera.transform.position = transform.position + hoverCameraOffset;
+        }
+        
     }
 
     public void OnSteerButton(InputAction.CallbackContext context)
@@ -111,8 +113,6 @@ public class HovercarController : MonoBehaviour
         goingRight = Input.actions.FindAction("Steering(Keyboard)").ReadValue<float>() == 1;
         float timeSinceLastTap = Time.time - lastPressTime;
         float timeSinceLastDash = Time.time - lastDashTime;
-
-        print(Input.actions.FindAction("Steering(Keyboard)").ReadValue<float>());
 
         if (timeSinceLastTap <= 0.2f && wentRight == goingRight && timeSinceLastDash >= 1)
         {
@@ -167,5 +167,16 @@ public class HovercarController : MonoBehaviour
         InputSystem.DisableDevice(UnityEngine.InputSystem.GravitySensor.current);
     }
 
-    
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Finish"))
+        {
+            GameManager.gameManager.hitCheckPoint = true;
+        }
+    }
+
+    public void OnQuickExitUpgradeMenu()
+    {
+        GameManager.gameManager.GoBackToGameplay();
+    }
 }
