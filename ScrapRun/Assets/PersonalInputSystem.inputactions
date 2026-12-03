@@ -25,6 +25,16 @@
                     "interactions": "",
                     "initialStateCheck": true,
                     "priority": 0
+                },
+                {
+                    "name": "Quick Exit From Ugrade Menu",
+                    "type": "Button",
+                    "id": "5a6be546-576c-421e-89bf-b510400d1f05",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
                 }
             ],
             "bindings": [
@@ -102,6 +112,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "Steering (Mobile-Gyro)",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "af7d5715-8d95-4c1f-8d5b-95861bb82e2e",
+                    "path": "<Keyboard>/p",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Quick Exit From Ugrade Menu",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

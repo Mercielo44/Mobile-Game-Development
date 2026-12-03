@@ -398,10 +398,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 600}
+  m_ReferenceResolution: {x: 1920, y: 1080}
   m_ScreenMatchMode: 0
   m_MatchWidthOrHeight: 0
   m_PhysicalUnit: 3
@@ -485,9 +485,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 314171219}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -480, y: -280}
+  m_AnchorMin: {x: 0, y: 0.5}
+  m_AnchorMax: {x: 0, y: 0.5}
+  m_AnchoredPosition: {x: 480, y: -198}
   m_SizeDelta: {x: 300, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &368822519
@@ -537,8 +537,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 60
+  m_fontSizeBase: 60
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -917,9 +917,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 314171219}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -430, y: -325}
+  m_AnchorMin: {x: 0, y: 0.5}
+  m_AnchorMax: {x: 0, y: 0.5}
+  m_AnchoredPosition: {x: 530, y: -243}
   m_SizeDelta: {x: 400, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1171820526
@@ -984,8 +984,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 60
+  m_fontSizeBase: 60
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -1280,6 +1280,7 @@ MonoBehaviour:
   finishLine: {fileID: 167459600}
   playerCamera: {fileID: 553410971}
   upgradeMenuCamera: {fileID: 1970378043}
+  playerSpeed: 0
   hitCheckPoint: 0
 --- !u!1 &1970378043
 GameObject:
@@ -1351,7 +1352,7 @@ AudioListener:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1970378043}
-  m_Enabled: 0
+  m_Enabled: 1
 --- !u!20 &1970378046
 Camera:
   m_ObjectHideFlags: 0
@@ -1484,6 +1485,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 2626226184715240484, guid: a542ed265d61f3649b23b354d6a5b256, type: 3}
   m_PrefabInstance: {fileID: 3718880916621969391}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1871267235581848080 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 15804561819247219, guid: a542ed265d61f3649b23b354d6a5b256, type: 3}
+  m_PrefabInstance: {fileID: 3718880916621969391}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1871267235581848076}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e0fa3b3090e2004a9b8c6042a609213, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HovercarController
 --- !u!1001 &2708227839231285657
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1760,8 +1772,48 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8431340367777142029, guid: a542ed265d61f3649b23b354d6a5b256, type: 3}
+      propertyPath: m_ActionEvents.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8431340367777142029, guid: a542ed265d61f3649b23b354d6a5b256, type: 3}
+      propertyPath: m_ActionEvents.Array.data[2].m_ActionId
+      value: 5a6be546-576c-421e-89bf-b510400d1f05
+      objectReference: {fileID: 0}
+    - target: {fileID: 8431340367777142029, guid: a542ed265d61f3649b23b354d6a5b256, type: 3}
+      propertyPath: m_ActionEvents.Array.data[2].m_ActionName
+      value: 'Gameplay/Quick Exit From Ugrade Menu[/Keyboard/p]'
+      objectReference: {fileID: 0}
+    - target: {fileID: 8431340367777142029, guid: a542ed265d61f3649b23b354d6a5b256, type: 3}
+      propertyPath: m_ActionEvents.Array.data[2].m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8431340367777142029, guid: a542ed265d61f3649b23b354d6a5b256, type: 3}
       propertyPath: m_ActionEvents.Array.data[0].m_PersistentCalls.m_Calls.Array.data[0].m_Mode
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8431340367777142029, guid: a542ed265d61f3649b23b354d6a5b256, type: 3}
+      propertyPath: m_ActionEvents.Array.data[2].m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8431340367777142029, guid: a542ed265d61f3649b23b354d6a5b256, type: 3}
+      propertyPath: m_ActionEvents.Array.data[2].m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1871267235581848080}
+    - target: {fileID: 8431340367777142029, guid: a542ed265d61f3649b23b354d6a5b256, type: 3}
+      propertyPath: m_ActionEvents.Array.data[2].m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8431340367777142029, guid: a542ed265d61f3649b23b354d6a5b256, type: 3}
+      propertyPath: m_ActionEvents.Array.data[2].m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnQuickExitUpgradeMenu
+      objectReference: {fileID: 0}
+    - target: {fileID: 8431340367777142029, guid: a542ed265d61f3649b23b354d6a5b256, type: 3}
+      propertyPath: m_ActionEvents.Array.data[2].m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: HovercarController, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 8431340367777142029, guid: a542ed265d61f3649b23b354d6a5b256, type: 3}
+      propertyPath: m_ActionEvents.Array.data[2].m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 8966708064078710074, guid: a542ed265d61f3649b23b354d6a5b256, type: 3}
       propertyPath: m_Name

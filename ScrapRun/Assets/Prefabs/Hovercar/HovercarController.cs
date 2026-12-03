@@ -79,6 +79,7 @@ public class HovercarController : MonoBehaviour
     void FixedUpdate()
     {
         rb.AddForce(steerInput, 0, (rb.mass * (speed + 2.041f)));
+        print(speed);
         if (Input.actions.FindAction("Steering(Keyboard)").ReadValue<float>() == 0 && Input.actions.FindAction("Steering (Mobile-Gyro)").ReadValue<Vector3>().y == 0)
         {
             //print(true);
@@ -104,6 +105,7 @@ public class HovercarController : MonoBehaviour
         if (GameManager.gameManager.hitCheckPoint == false) {
         hoverCamera.transform.position = transform.position + hoverCameraOffset;
         }
+        
     }
 
     public void OnSteerButton(InputAction.CallbackContext context)
@@ -171,5 +173,10 @@ public class HovercarController : MonoBehaviour
         {
             GameManager.gameManager.hitCheckPoint = true;
         }
+    }
+
+    public void OnQuickExitUpgradeMenu()
+    {
+        GameManager.gameManager.GoBackToGameplay();
     }
 }

@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 public class GameManager : MonoBehaviour
 {
@@ -12,7 +13,7 @@ public class GameManager : MonoBehaviour
     int segementNum;
     long checkPointCount;
     long score;
-    int playerSpeed;
+    public int playerSpeed;
     public bool hitCheckPoint;
 
     int zPos = 900;
@@ -36,7 +37,7 @@ public class GameManager : MonoBehaviour
         }
         StartCoroutine(SegmentGen());
 
-        finishLine.transform.position = new Vector3 (0,0,playerSpeed * 240/*(Random.Range(110, 170))*/);
+        finishLine.transform.position = new Vector3 (0,0,playerSpeed * 6/*(Random.Range(110, 170))*/);
         print(finishLine.transform.position);
     }
 
@@ -63,8 +64,18 @@ public class GameManager : MonoBehaviour
     public void switchCameras(GameObject camera1, GameObject camera2)
     {
         camera1.SetActive(false);
-        camera1.GetComponent<AudioListener>().enabled = false;
         camera2.SetActive(true);
-        camera2.GetComponent<AudioListener>().enabled = true;
+    }
+
+    public void GoBackToGameplay()
+    {
+        if (GameManager.gameManager.upgradeMenuCamera)
+        {
+            hitCheckPoint = false;
+            GameManager.gameManager.switchCameras(GameManager.gameManager.upgradeMenuCamera, GameManager.gameManager.playerCamera);
+            HovercarController.instance.transform.position = new Vector3(0, 4, 0);
+            HovercarController.instance.speed = GameManager.gameManager.playerSpeed;
+        }
+        ;
     }
 }

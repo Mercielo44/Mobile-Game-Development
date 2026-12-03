@@ -27,5 +27,6 @@ public class FinishLineCollision : MonoBehaviour
     IEnumerator delay(float delayInSeconds) {
         yield return new WaitForSeconds(delayInSeconds);
         GameManager.gameManager.switchCameras(GameManager.gameManager.playerCamera, GameManager.gameManager.upgradeMenuCamera);
+        HovercarController.instance.speed = 0;
     }
 }
