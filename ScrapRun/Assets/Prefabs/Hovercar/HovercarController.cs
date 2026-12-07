@@ -28,6 +28,8 @@ public class HovercarController : MonoBehaviour
     float lastDashTime;
     bool goingRight;
     bool wentRight;
+    bool isPaused;
+    public int speedScale;
 
     public float speed;
     public float steerSpeed;
@@ -39,6 +41,8 @@ public class HovercarController : MonoBehaviour
     public float steerDamping;
     float currentRotation;
     public TextMeshProUGUI velocityText;
+    public Canvas gameplayUI;
+    public Canvas pauseMenu;
 
     private Vector3 hoverCameraOffset;
 
@@ -64,6 +68,9 @@ public class HovercarController : MonoBehaviour
         lastPressTime = 0.200000000001f;
         goingRight = false;
         wentRight = false;
+        isPaused = false;
+        pauseMenu.enabled = false;
+        speedScale = 1;
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -78,12 +85,11 @@ public class HovercarController : MonoBehaviour
     // FixedUpdate is called at fixed intervals during unity's physics update loop
     void FixedUpdate()
     {
-        rb.AddForce(steerInput, 0, (rb.mass * (speed + 2.041f)));
-        print(speed);
+        rb.AddForce(steerInput, 0, (rb.mass * ((speed + 2.041f)*speedScale)));
         if (Input.actions.FindAction("Steering(Keyboard)").ReadValue<float>() == 0 && Input.actions.FindAction("Steering (Mobile-Gyro)").ReadValue<Vector3>().y == 0)
         {
             //print(true);
-            rb.AddForce(-rb.linearVelocity.x*steerDamping, 0, (rb.mass * (speed + 2.041f)));
+            rb.AddForce(-rb.linearVelocity.x*steerDamping, 0, (rb.mass * (speed + 2.041f * speedScale)));
         }
 
         transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.identity, 0.025f);
@@ -175,8 +181,33 @@ public class HovercarController : MonoBehaviour
         }
     }
 
-    public void OnQuickExitUpgradeMenu()
+    public void OnQuickExitUpgradeMenu(InputAction.CallbackContext context)
     {
-        GameManager.gameManager.GoBackToGameplay();
+        if (!context.performed)
+        { 
+            return; 
+        }
+        else
+        {
+            GameManager.gameManager.GoBackToGameplay(); 
+        }
+    }
+
+    public void pauseButton()
+    {
+        if (isPaused) 
+        {
+            isPaused = false;
+            pauseMenu.enabled = false;
+            gameplayUI.enabled = true;
+            Time.timeScale = 1f;
+        }
+        else
+        {
+            isPaused = true;
+            pauseMenu.enabled = true;
+            gameplayUI.enabled = false;
+            Time.timeScale = 0;
+        }
     }
 }

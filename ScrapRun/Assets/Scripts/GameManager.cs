@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 
 public class GameManager : MonoBehaviour
@@ -10,6 +11,8 @@ public class GameManager : MonoBehaviour
     public GameObject finishLine;
     public GameObject playerCamera;
     public GameObject upgradeMenuCamera;
+    public int segmentTimeLength;
+    float segmentlengthPos;
     int segementNum;
     long checkPointCount;
     long score;
@@ -32,13 +35,7 @@ public class GameManager : MonoBehaviour
     void Start()
     {
         playerSpeed = 100;
-        for (int i = 0; i < 3; i++) {
-            spawnObstacle(200+(250*i));
-        }
-        StartCoroutine(SegmentGen());
-
-        finishLine.transform.position = new Vector3 (0,0,playerSpeed * 30/*(Random.Range(110, 170))*/);
-        print(finishLine.transform.position);
+        InitialObstacleSpawning();
     }
 
     // Update is called once per frame
@@ -51,7 +48,11 @@ public class GameManager : MonoBehaviour
     {
         while (GameManager.gameManager.hitCheckPoint == false)
         {
-            spawnObstacle(HovercarController.instance.transform.position.z + zPos);
+            if (HovercarController.instance.transform.position.z + zPos < segmentlengthPos)
+            {
+                spawnObstacle(HovercarController.instance.transform.position.z + zPos);
+            }
+
             yield return new WaitForSeconds(3);
         }
     }
@@ -72,10 +73,25 @@ public class GameManager : MonoBehaviour
         if (GameManager.gameManager.upgradeMenuCamera)
         {
             hitCheckPoint = false;
+            InitialObstacleSpawning();
             GameManager.gameManager.switchCameras(GameManager.gameManager.upgradeMenuCamera, GameManager.gameManager.playerCamera);
             HovercarController.instance.transform.position = new Vector3(0, 4, 0);
+            HovercarController.instance.speedScale = 1;
             HovercarController.instance.speed = GameManager.gameManager.playerSpeed;
+            HovercarController.instance.rb.linearVelocity = new Vector3(0, 0, HovercarController.instance.speed);
         }
-        ;
+    }
+
+    public void InitialObstacleSpawning()
+    {
+        segmentlengthPos = playerSpeed * segmentTimeLength;
+        for (int i = 0; i < 3; i++)
+        {
+            spawnObstacle(200 + (250 * i));
+        }
+        StartCoroutine(SegmentGen());
+
+        finishLine.transform.position = new Vector3(0, 0, playerSpeed * segmentTimeLength/*(Random.Range(110, 170))*/);
+        print(finishLine.transform.position);
     }
 }

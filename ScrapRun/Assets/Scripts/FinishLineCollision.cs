@@ -24,9 +24,12 @@ public class FinishLineCollision : MonoBehaviour
         }
     }
 
+
     IEnumerator delay(float delayInSeconds) {
         yield return new WaitForSeconds(delayInSeconds);
         GameManager.gameManager.switchCameras(GameManager.gameManager.playerCamera, GameManager.gameManager.upgradeMenuCamera);
         HovercarController.instance.speed = 0;
+        HovercarController.instance.speedScale = 0;
+        HovercarController.instance.rb.linearVelocity = new Vector3(0, 0, 0);
     }
 }
