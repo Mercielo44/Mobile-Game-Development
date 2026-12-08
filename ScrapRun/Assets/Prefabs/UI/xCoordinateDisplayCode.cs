@@ -7,7 +7,6 @@ using UnityEngine.InputSystem;
 
 public class xCoordinateDisplayCode : MonoBehaviour
 {
-    public GameObject Player;
     public TextMeshProUGUI coordinateText;
     public TextMeshProUGUI rotationText;
     float currentRotation;

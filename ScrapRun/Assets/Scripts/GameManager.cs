@@ -42,6 +42,7 @@ public class GameManager : MonoBehaviour
         playerSpeed = 100;
         InitialObstacleSpawning();
         pauseMenu.enabled = false;
+        GameManager.gameManager.upgradeMenu.enabled = false;
         startDistance = 0;
     }
 
@@ -91,6 +92,8 @@ public class GameManager : MonoBehaviour
             HovercarController.instance.speedScale = 1;
             HovercarController.instance.speed = GameManager.gameManager.playerSpeed;
             HovercarController.instance.rb.linearVelocity = new Vector3(0, 0, HovercarController.instance.speed);
+            upgradeMenu.enabled = false;
+            gameplayUI.enabled = true;
         }
     }
 

@@ -105,7 +105,7 @@ public class HovercarController : MonoBehaviour
         }
         if (!GameManager.gameManager.hitCheckPoint)
         {
-            GameManager.gameManager.distance = (int)(transform.position.z + GameManager.gameManager.startDistance);
+            GameManager.gameManager.distance = (long)(transform.position.z + GameManager.gameManager.startDistance);
             GameManager.gameManager.score = GameManager.gameManager.distance;
         }
     }
@@ -205,17 +205,17 @@ public class HovercarController : MonoBehaviour
             isPaused = false;
             GameManager.gameManager.pauseMenu.enabled = false;
             GameManager.gameManager.gameplayUI.enabled = true;
+            print(GameManager.gameManager.gameplayUI.enabled);
             Time.timeScale = 1f;
         }
         else if (!isPaused && GameManager.gameManager.upgradeMenu.enabled == false)
         {
-            
-        }
-        {
             isPaused = true;
             GameManager.gameManager.pauseMenu.enabled = true;
             GameManager.gameManager.gameplayUI.enabled = false;
+            print(GameManager.gameManager.gameplayUI.enabled);
             Time.timeScale = 0;
         }
+        else {return; }
     }
 }

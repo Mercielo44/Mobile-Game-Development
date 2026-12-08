@@ -33,7 +33,7 @@ public class FinishLineCollision : MonoBehaviour
         HovercarController.instance.speed = 0;
         HovercarController.instance.speedScale = 0;
         HovercarController.instance.rb.linearVelocity = new Vector3(0, 0, 0);
-        GameManager.gameManager.upgradeMenu.enabled = true;
         GameManager.gameManager.gameplayUI.enabled = false;
+        GameManager.gameManager.upgradeMenu.enabled = true;
     }
 }
