@@ -7,6 +7,8 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Interactions;
+using UnityEngine.SocialPlatforms.Impl;
+using static UnityEditor.ShaderGraph.Internal.KeywordDependentCollection;
 
 public class HovercarController : MonoBehaviour
 {
@@ -41,8 +43,6 @@ public class HovercarController : MonoBehaviour
     public float steerDamping;
     float currentRotation;
     public TextMeshProUGUI velocityText;
-    public Canvas gameplayUI;
-    public Canvas pauseMenu;
 
     private Vector3 hoverCameraOffset;
 
@@ -69,7 +69,6 @@ public class HovercarController : MonoBehaviour
         goingRight = false;
         wentRight = false;
         isPaused = false;
-        pauseMenu.enabled = false;
         speedScale = 1;
     }
 
@@ -103,6 +102,11 @@ public class HovercarController : MonoBehaviour
                 rb.AddForceAtPosition(((((transform.up * (springConstant) *Mathf.Clamp(((raycastLengthPadded) - hit.distance),0,springLength)) - (transform.up * (((Mathf.Clamp((hit.distance-deltaLength[i]), -springLength, 0)/Time.fixedDeltaTime) * (springDamping))))))), springs[i].transform.position);
                 deltaLength[i] = hit.distance;
             }
+        }
+        if (!GameManager.gameManager.hitCheckPoint)
+        {
+            GameManager.gameManager.distance = (int)(transform.position.z + GameManager.gameManager.startDistance);
+            GameManager.gameManager.score = GameManager.gameManager.distance;
         }
     }
     // Update is called once per frame
@@ -178,6 +182,7 @@ public class HovercarController : MonoBehaviour
         if (other.CompareTag("Finish"))
         {
             GameManager.gameManager.hitCheckPoint = true;
+            GameManager.gameManager.checkPointCount++;
         }
     }
 
@@ -198,15 +203,18 @@ public class HovercarController : MonoBehaviour
         if (isPaused) 
         {
             isPaused = false;
-            pauseMenu.enabled = false;
-            gameplayUI.enabled = true;
+            GameManager.gameManager.pauseMenu.enabled = false;
+            GameManager.gameManager.gameplayUI.enabled = true;
             Time.timeScale = 1f;
         }
-        else
+        else if (!isPaused && GameManager.gameManager.upgradeMenu.enabled == false)
+        {
+            
+        }
         {
             isPaused = true;
-            pauseMenu.enabled = true;
-            gameplayUI.enabled = false;
+            GameManager.gameManager.pauseMenu.enabled = true;
+            GameManager.gameManager.gameplayUI.enabled = false;
             Time.timeScale = 0;
         }
     }

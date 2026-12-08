@@ -22,5 +22,6 @@ public class xCoordinateDisplayCode : MonoBehaviour
     {
         //coordinateText.text = Player.transform.position.x.ToString();
         //rotationText.text = (UnityEngine.InputSystem.GravitySensor.current.gravity.y.ReadValue()-currentRotation).ToString();
+        coordinateText.text = GameManager.gameManager.score.ToString();
     }
 }

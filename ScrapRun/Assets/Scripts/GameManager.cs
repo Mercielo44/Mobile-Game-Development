@@ -14,10 +14,15 @@ public class GameManager : MonoBehaviour
     public int segmentTimeLength;
     float segmentlengthPos;
     int segementNum;
-    long checkPointCount;
-    long score;
+    public long checkPointCount;
+    public long score;
+    public long distance;
+    public float startDistance;
     public int playerSpeed;
     public bool hitCheckPoint;
+    public Canvas gameplayUI;
+    public Canvas pauseMenu;
+    public Canvas upgradeMenu;
 
     int zPos = 900;
 
@@ -36,10 +41,17 @@ public class GameManager : MonoBehaviour
     {
         playerSpeed = 100;
         InitialObstacleSpawning();
+        pauseMenu.enabled = false;
+        startDistance = 0;
     }
 
     // Update is called once per frame
     void Update()
+    {
+        
+    }
+
+    private void FixedUpdate()
     {
         
     }
