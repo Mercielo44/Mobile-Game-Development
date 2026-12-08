@@ -68,3 +68,5 @@ Bugnet (2026) How to Fix Unity PlayerInput Events Firing Twice with the New Inpu
 
 Unity (2025) Unity Input System in Unity 6 (3/7): Input System Mobile controls. Available at: https://youtu.be/aI-r7ILNDug \[Accessed 03/12/2026]
 
+
+DevSpark (2025) How to Create a Pause Menu in Unity — Full Tutorial (With Working Buttons!). Available at: https://youtu.be/BSA-1e2_mRo [Accessed 07/12/2025]
