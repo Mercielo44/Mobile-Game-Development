@@ -1,16 +1,20 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 
 public class GameManager : MonoBehaviour
 {
+    public GameObject playerRef;
     public static GameManager gameManager;
     public GameObject[] segments;
     public GameObject finishLine;
     public GameObject playerCamera;
     public GameObject upgradeMenuCamera;
+    public GameObject mainMenuCamera;
+    public GameObject gamerOverCamera;
     public int segmentTimeLength;
     float segmentlengthPos;
     int segementNum;
@@ -47,22 +51,25 @@ public class GameManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        playerSpeed = 100;
-        InitialObstacleSpawning();
         pauseMenu.enabled = false;
         upgradeMenu.enabled = false;
         gameOverMenu.enabled = false;
         mainMenu.enabled = false;
-        //gameplayUI.enabled = false;
-        //mainMenu.enabled = true;
+        gameplayUI.enabled = false;
+        mainMenu.enabled = true;
         OptionsMenu.enabled = false;
-        currentMenu = gameplayUI; 
+        //currentMenu = gameplayUI;
+        currentMenu = mainMenu;
         defaultPlayerSpeed = playerSpeed;
         defaultPlayerHealth = playerHealth;
+        playerCamera.SetActive(false);
+        upgradeMenuCamera.SetActive(false);
+        mainMenuCamera.SetActive(true);
+        gamerOverCamera.SetActive(false);
 
         startDistance = 0;
-        //gameStateClass.currGameState = GameStates.MainMenu;
-        gameStateClass.currGameState = GameStates.Gameplay;
+        gameStateClass.currGameState = GameStates.MainMenu;
+        //gameStateClass.currGameState = GameStates.Gameplay;
     }
 
     // Update is called once per frame
@@ -148,6 +155,7 @@ public class GameManager : MonoBehaviour
     {
         currentMenu.enabled = false;
         currentMenu = newCanvas;
+        currentMenu.enabled = true;
     }
 
     public void ResetVariables()
@@ -158,6 +166,46 @@ public class GameManager : MonoBehaviour
         distance = 0;
         startDistance = 0;
         checkPointCount = 0;
+    }
+
+    public void IncreaseSpeed()
+    {
+        playerSpeed += 10;
+    }
+
+    public void IncreaseHealth()
+    {
+        playerSpeed += 10;
+    }
+
+    public void startGameplay()
+    {
+        ResetVariables();
+        gameStateClass.currGameState = GameStates.Gameplay;
+        if (!HovercarController.instance)
+        {
+            Instantiate(playerRef, new Vector3(0, 4, 0), Quaternion.identity);
+            playerCamera = HovercarController.instance.hoverCamera.gameObject;
+        }
+        else { HovercarController.instance.transform.position = new Vector3(0, 0, 0); 
+            HovercarController.instance.transform.rotation = new Quaternion(0, 0, 0, 0);
+            HovercarController.instance.rb.linearVelocity = new Vector3(0, 0, playerSpeed);
+        }
+        InitialObstacleSpawning();
+        SwitchMenus(gameplayUI);
+        switchCameras(mainMenuCamera, playerCamera);
+
+    }
+
+    public void HeadToMainMenu()
+    {
+        //var gos : GameObject[];
+        //gos = GameObject.FindGameObjectsWithTag("Obstacle");
+        //gameStateClass.currGameState = GameStates.MainMenu;
+        //for (int i = 0; i < gos.length; i++;)
+        //{
+        //    Destroy gos[i];
+        //}
     }
 }
 

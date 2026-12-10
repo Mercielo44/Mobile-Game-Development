@@ -83,7 +83,7 @@ public class HovercarController : MonoBehaviour
     // FixedUpdate is called at fixed intervals during unity's physics update loop
     void FixedUpdate()
     {
-        rb.AddForce(steerInput, 0, (rb.mass * ((speed + 2.041f)*speedScale)));
+        rb.AddForce(steerInput, 0, (rb.mass * ((GameManager.gameManager.playerSpeed + 2.041f)*speedScale)));
         if (Input.actions.FindAction("Steering(Keyboard)").ReadValue<float>() == 0 && Input.actions.FindAction("Steering (Mobile-Gyro)").ReadValue<Vector3>().y == 0)
         {
             //print(true);
@@ -194,10 +194,10 @@ public class HovercarController : MonoBehaviour
         if (collision.gameObject.CompareTag("Obstacle"))
         {
             gameStateClass.currGameState = GameStates.GameOverScreen;
-            OnDisableGyro();
-            if (isGryoSteering) { 
-            Destroy(gameObject);
-            }
+            GameManager.gameManager.gamerOverCamera.transform.position = hoverCamera.transform.position;
+            GameManager.gameManager.switchCameras(hoverCamera.gameObject, GameManager.gameManager.gamerOverCamera);
+            GameManager.gameManager.SwitchMenus(GameManager.gameManager.gameOverMenu);
+            Destroy(transform.parent.gameObject);
         }
     }
 
@@ -235,7 +235,7 @@ public class HovercarController : MonoBehaviour
     }
     private void OnApplicationPause(bool pause)
     {
-        isPaused = true;
+        isPaused = false;
         pauseButton();
     }
 }

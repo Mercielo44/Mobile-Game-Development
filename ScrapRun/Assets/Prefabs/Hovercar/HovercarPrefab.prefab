@@ -501,7 +501,7 @@ MonoBehaviour:
   springLength: 1.5
   speedScale: 0
   speed: 100
-  steerSpeed: 30
+  steerSpeed: 60
   Input: {fileID: 8431340367777142029}
   steerSensitivity: 0
   steerDamping: 3
@@ -563,7 +563,7 @@ MonoBehaviour:
       - m_Target: {fileID: 15804561819247219}
         m_TargetAssemblyTypeName: HovercarController, Assembly-CSharp
         m_MethodName: OnSteerButton
-        m_Mode: 1
+        m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -591,11 +591,35 @@ MonoBehaviour:
     m_ActionId: 44ed086d-8f2a-4a44-bacd-5020ebb5ca0e
     m_ActionName: Gameplay/Steering (Mobile-Gyro)
   - m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 15804561819247219}
+        m_TargetAssemblyTypeName: HovercarController, Assembly-CSharp
+        m_MethodName: OnQuickExitUpgradeMenu
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
     m_ActionId: 5a6be546-576c-421e-89bf-b510400d1f05
     m_ActionName: 'Gameplay/Quick Exit From Ugrade Menu[/Keyboard/p]'
   - m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 15804561819247219}
+        m_TargetAssemblyTypeName: HovercarController, Assembly-CSharp
+        m_MethodName: pauseButton
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
     m_ActionId: 724e2f7f-cae0-4054-90ae-2baa6220af15
     m_ActionName: 'Gameplay/Pause[/Keyboard/escape]'
   m_NeverAutoSwitchControlSchemes: 0
