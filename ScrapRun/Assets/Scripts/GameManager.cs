@@ -14,15 +14,23 @@ public class GameManager : MonoBehaviour
     public int segmentTimeLength;
     float segmentlengthPos;
     int segementNum;
+    public bool gryoSteeringEnabled;
     public long checkPointCount;
     public long score;
     public long distance;
     public float startDistance;
     public int playerSpeed;
+    int defaultPlayerSpeed;
+    public int playerHealth;
+    int defaultPlayerHealth;
     public bool hitCheckPoint;
+    public Canvas mainMenu;
     public Canvas gameplayUI;
     public Canvas pauseMenu;
     public Canvas upgradeMenu;
+    public Canvas gameOverMenu;
+    public Canvas OptionsMenu;
+    Canvas currentMenu;
 
     int zPos = 900;
 
@@ -42,14 +50,25 @@ public class GameManager : MonoBehaviour
         playerSpeed = 100;
         InitialObstacleSpawning();
         pauseMenu.enabled = false;
-        GameManager.gameManager.upgradeMenu.enabled = false;
+        upgradeMenu.enabled = false;
+        gameOverMenu.enabled = false;
+        mainMenu.enabled = false;
+        //gameplayUI.enabled = false;
+        //mainMenu.enabled = true;
+        OptionsMenu.enabled = false;
+        currentMenu = gameplayUI; 
+        defaultPlayerSpeed = playerSpeed;
+        defaultPlayerHealth = playerHealth;
+
         startDistance = 0;
+        //gameStateClass.currGameState = GameStates.MainMenu;
+        gameStateClass.currGameState = GameStates.Gameplay;
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+
     }
 
     private void FixedUpdate()
@@ -86,6 +105,7 @@ public class GameManager : MonoBehaviour
         if (GameManager.gameManager.upgradeMenuCamera)
         {
             hitCheckPoint = false;
+            gameStateClass.currGameState = GameStates.Gameplay;
             InitialObstacleSpawning();
             GameManager.gameManager.switchCameras(GameManager.gameManager.upgradeMenuCamera, GameManager.gameManager.playerCamera);
             HovercarController.instance.transform.position = new Vector3(0, 4, 0);
@@ -99,6 +119,7 @@ public class GameManager : MonoBehaviour
 
     public void InitialObstacleSpawning()
     {
+        /*segmentTimeLength = (Random.Range(110, 170))*/
         segmentlengthPos = playerSpeed * segmentTimeLength;
         for (int i = 0; i < 3; i++)
         {
@@ -109,4 +130,34 @@ public class GameManager : MonoBehaviour
         finishLine.transform.position = new Vector3(0, 0, playerSpeed * segmentTimeLength/*(Random.Range(110, 170))*/);
         print(finishLine.transform.position);
     }
+
+    public void SetsteeringControls(int value)
+    {
+        if (value == 0)
+        {
+            gryoSteeringEnabled = true;
+        }
+        else if (value == 1)
+        {
+            gryoSteeringEnabled = false;
+        }
+        print(gryoSteeringEnabled);
+    }
+
+    public void SwitchMenus(Canvas newCanvas)
+    {
+        currentMenu.enabled = false;
+        currentMenu = newCanvas;
+    }
+
+    public void ResetVariables()
+    {
+        playerSpeed = defaultPlayerSpeed;
+        playerHealth = defaultPlayerHealth;
+        score = 0;
+        distance = 0;
+        startDistance = 0;
+        checkPointCount = 0;
+    }
 }
+

@@ -69,4 +69,22 @@ Bugnet (2026) How to Fix Unity PlayerInput Events Firing Twice with the New Inpu
 Unity (2025) Unity Input System in Unity 6 (3/7): Input System Mobile controls. Available at: https://youtu.be/aI-r7ILNDug \[Accessed 03/12/2026]
 
 
+
 DevSpark (2025) How to Create a Pause Menu in Unity — Full Tutorial (With Working Buttons!). Available at: https://youtu.be/BSA-1e2_mRo [Accessed 07/12/2025]
+
+
+
+Unity (2019) C# Enumerations in Unity! - Beginner Scripting Tutorial. Available at: https://youtu.be/L2E2aB1CMYw [Accessed 09/12/2025]
+
+
+
+filimonsebastian3 (2021) Using Tags in trigger events ? Available at: https://discussions.unity.com/t/using-tags-in-trigger-events/851759 [Accessed 09/10/2025]
+
+
+
+
+Unity (N/A) SystemInfo. Available at: https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/systeminfo [Accessed 09/10/2025]
+
+
+
+OXMOND Tech (2019) How To Create a Drop Down Menu - And Get Selected Value [Beginner Tutorial - Unity 2019]. Available at: https://youtu.be/5onggHOiZaw [Accessed 09/10/2025]

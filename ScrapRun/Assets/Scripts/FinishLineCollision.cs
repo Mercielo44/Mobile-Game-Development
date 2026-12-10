@@ -27,6 +27,7 @@ public class FinishLineCollision : MonoBehaviour
 
     IEnumerator delay(float delayInSeconds)
     {
+        gameStateClass.currGameState = GameStates.UpgrageMenu;
         GameManager.gameManager.startDistance = GameManager.gameManager.distance;
         yield return new WaitForSeconds(delayInSeconds);
         GameManager.gameManager.switchCameras(GameManager.gameManager.playerCamera, GameManager.gameManager.upgradeMenuCamera);

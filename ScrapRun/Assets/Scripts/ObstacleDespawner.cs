@@ -17,7 +17,7 @@ public class ObstacleDespawner : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if(other.CompareTag("Obstacle"))
+        if(other.CompareTag("Obstacle") || other.CompareTag("ObstacleFloor"))
         {
             Destroy(other.transform.parent.gameObject);
         }

@@ -77,8 +77,7 @@ public class HovercarController : MonoBehaviour
     {
         rb.centerOfMass = HovercarCenterOfMass.transform.localPosition;
         rb.linearVelocity = new Vector3(0, 0, speed);
-        //OnEnableGyro();
-        currentRotation = UnityEngine.InputSystem.GravitySensor.current.gravity.y.ReadValue();
+        OnEnableGyro();
     }
 
     // FixedUpdate is called at fixed intervals during unity's physics update loop
@@ -162,8 +161,12 @@ public class HovercarController : MonoBehaviour
 
     private void OnEnableGyro()
     {
-        InputSystem.EnableDevice(UnityEngine.InputSystem.GravitySensor.current);
-        isGryoSteering = true;
+        if (SystemInfo.supportsGyroscope && GameManager.gameManager.gryoSteeringEnabled == true) 
+        {
+            InputSystem.EnableDevice(UnityEngine.InputSystem.GravitySensor.current);
+            currentRotation = UnityEngine.InputSystem.GravitySensor.current.gravity.y.ReadValue();
+        }
+        else { return; }
     }
 
     void OnSideDash(float input)
@@ -183,6 +186,18 @@ public class HovercarController : MonoBehaviour
         {
             GameManager.gameManager.hitCheckPoint = true;
             GameManager.gameManager.checkPointCount++;
+        }
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (collision.gameObject.CompareTag("Obstacle"))
+        {
+            gameStateClass.currGameState = GameStates.GameOverScreen;
+            OnDisableGyro();
+            if (isGryoSteering) { 
+            Destroy(gameObject);
+            }
         }
     }
 
@@ -217,5 +232,10 @@ public class HovercarController : MonoBehaviour
             Time.timeScale = 0;
         }
         else {return; }
+    }
+    private void OnApplicationPause(bool pause)
+    {
+        isPaused = true;
+        pauseButton();
     }
 }
