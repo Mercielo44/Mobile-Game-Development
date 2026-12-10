@@ -1,9 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.InputSystem;
-using UnityEngine.UIElements;
 
 public class GameManager : MonoBehaviour
 {
@@ -66,6 +63,7 @@ public class GameManager : MonoBehaviour
         upgradeMenuCamera.SetActive(false);
         mainMenuCamera.SetActive(true);
         gamerOverCamera.SetActive(false);
+        gryoSteeringEnabled = true;
 
         startDistance = 0;
         gameStateClass.currGameState = GameStates.MainMenu;
@@ -119,8 +117,7 @@ public class GameManager : MonoBehaviour
             HovercarController.instance.speedScale = 1;
             HovercarController.instance.speed = GameManager.gameManager.playerSpeed;
             HovercarController.instance.rb.linearVelocity = new Vector3(0, 0, HovercarController.instance.speed);
-            upgradeMenu.enabled = false;
-            gameplayUI.enabled = true;
+            SwitchMenus(gameplayUI);
         }
     }
 
@@ -180,6 +177,7 @@ public class GameManager : MonoBehaviour
 
     public void startGameplay()
     {
+        DespawnLeftOverObstacles();
         ResetVariables();
         gameStateClass.currGameState = GameStates.Gameplay;
         if (!HovercarController.instance)
@@ -187,25 +185,50 @@ public class GameManager : MonoBehaviour
             Instantiate(playerRef, new Vector3(0, 4, 0), Quaternion.identity);
             playerCamera = HovercarController.instance.hoverCamera.gameObject;
         }
-        else { HovercarController.instance.transform.position = new Vector3(0, 0, 0); 
+        else { HovercarController.instance.transform.position = new Vector3(0, 4, 0); 
             HovercarController.instance.transform.rotation = new Quaternion(0, 0, 0, 0);
             HovercarController.instance.rb.linearVelocity = new Vector3(0, 0, playerSpeed);
+            playerCamera = HovercarController.instance.hoverCamera.gameObject;
         }
         InitialObstacleSpawning();
         SwitchMenus(gameplayUI);
         switchCameras(mainMenuCamera, playerCamera);
+        if (HovercarController.instance.isPaused)
+        {
+            HovercarController.instance.pauseButton();
+        }
 
     }
 
     public void HeadToMainMenu()
     {
-        //var gos : GameObject[];
-        //gos = GameObject.FindGameObjectsWithTag("Obstacle");
-        //gameStateClass.currGameState = GameStates.MainMenu;
-        //for (int i = 0; i < gos.length; i++;)
-        //{
-        //    Destroy gos[i];
-        //}
+        if (HovercarController.instance.isPaused || gameStateClass.currGameState == GameStates.UpgrageMenu)
+        {
+            HovercarController.instance.pauseButton();
+            Destroy(HovercarController.instance.transform.parent.gameObject);
+        }
+        DespawnLeftOverObstacles();
+        gameStateClass.currGameState = GameStates.MainMenu;
+        SwitchMenus(mainMenu);
+        switchCameras(gamerOverCamera, mainMenuCamera);
+    }
+
+    public void DespawnLeftOverObstacles()
+    {
+        List<GameObject> gos = new List<GameObject>();
+        foreach (GameObject go in GameObject.FindGameObjectsWithTag("Obstacle"))
+        {
+            gos.Add(go);
+        }
+        foreach (GameObject go in GameObject.FindGameObjectsWithTag("ObstacleFloor"))
+        {
+            gos.Add(go);
+        }
+        foreach (GameObject go in gos)
+        {
+            Destroy(go);
+        }
+        gos.Clear();
     }
 }
 

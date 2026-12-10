@@ -1,14 +1,9 @@
-using NUnit.Framework;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
-using Unity.Mathematics;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.InputSystem.Interactions;
-using UnityEngine.SocialPlatforms.Impl;
-using static UnityEditor.ShaderGraph.Internal.KeywordDependentCollection;
+//using UnityEngine.SocialPlatforms.GameCenter;
 
 public class HovercarController : MonoBehaviour
 {
@@ -30,7 +25,7 @@ public class HovercarController : MonoBehaviour
     float lastDashTime;
     bool goingRight;
     bool wentRight;
-    bool isPaused;
+    public bool isPaused;
     public int speedScale;
 
     public float speed;
@@ -218,16 +213,14 @@ public class HovercarController : MonoBehaviour
         if (isPaused) 
         {
             isPaused = false;
-            GameManager.gameManager.pauseMenu.enabled = false;
-            GameManager.gameManager.gameplayUI.enabled = true;
+            GameManager.gameManager.SwitchMenus(GameManager.gameManager.gameplayUI);
             print(GameManager.gameManager.gameplayUI.enabled);
             Time.timeScale = 1f;
         }
         else if (!isPaused && GameManager.gameManager.upgradeMenu.enabled == false)
         {
             isPaused = true;
-            GameManager.gameManager.pauseMenu.enabled = true;
-            GameManager.gameManager.gameplayUI.enabled = false;
+            GameManager.gameManager.SwitchMenus(GameManager.gameManager.pauseMenu);
             print(GameManager.gameManager.gameplayUI.enabled);
             Time.timeScale = 0;
         }
